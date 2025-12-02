@@ -1,0 +1,79 @@
+/* Global CSS variables and cross-library UI overrides */
+
+/* Z-index used by some wallet modals to ensure they appear above app UI */
+body {
+  --wcm-z-index: 1300;
+
+  /* Brand surface tokens (for non-MUI libraries we must use CSS) */
+  --hl-page-bg: #1b2030;
+  --hl-surface: #292e41; /* select, tables, popovers */
+  --hl-modal: #1f2023;   /* overlay modal content panels */
+  --hl-border: rgba(235, 235, 237, 0.12);
+  --hl-text: #e5e7eb;
+}
+
+/* Ensure HTML background adheres to page color for non-themed roots */
+html, body, #__next {
+  background-color: var(--hl-page-bg);
+}
+
+/* Force background for wallet modals that bypass MUI theme */
+
+/* Web3Modal v2 / WalletConnect v2 */
+.wcm-modal, .wcm-container, .wcm-root {
+  z-index: var(--wcm-z-index);
+}
+.wcm-modal-card,
+.wcm-content,
+.wcm-modal-content,
+.wcm-modal .wcm-card,
+.wcm-desktop-wallets-container,
+.wcm-desktop-card,
+.wcm-card {
+  background-color: var(--hl-modal) !important;
+  border: 1px solid var(--hl-border) !important;
+  color: var(--hl-text) !important;
+}
+
+/* Web3Modal v1 */
+.web3modal-modal-lightbox .web3modal-modal-card,
+.web3modal-modal-card {
+  background-color: var(--hl-modal) !important;
+  border: 1px solid var(--hl-border) !important;
+  color: var(--hl-text) !important;
+}
+
+/* WalletConnect legacy modal */
+.walletconnect-modal__base,
+.walletconnect-modal__header,
+.walletconnect-modal__footer,
+.walletconnect-qrcode__base {
+  background-color: var(--hl-modal) !important;
+  border-color: var(--hl-border) !important;
+  color: var(--hl-text) !important;
+}
+
+/* RainbowKit */
+.rk-dialog, .rk-modal, .rainbowkit-modal, .rainbowkit-modal > [role='dialog'] {
+  background-color: var(--hl-modal) !important;
+  border: 1px solid var(--hl-border) !important;
+  color: var(--hl-text) !important;
+}
+
+/* Generic MUI Modal fallback (in case any Paper slips through) */
+.MuiModal-root .MuiPaper-root {
+  background-color: var(--hl-modal);
+}
+
+/* Popover and dropdown surfaces (defensive override) */
+.MuiPopover-paper,
+.MuiMenu-paper,
+.MuiAutocomplete-popper .MuiPaper-root {
+  background-color: var(--hl-surface) !important;
+  border: 1px solid var(--hl-border) !important;
+}
+
+/* Outlined input/select base field color for consistency across libraries */
+.MuiOutlinedInput-root {
+  background-color: var(--hl-surface);
+}
